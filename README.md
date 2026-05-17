@@ -1,73 +1,215 @@
-# Welcome to your Lovable project
+# TrafficGuard – Kubernetes-Based Traffic Violation Management System
 
-## Project info
+## Overview
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+TrafficGuard is a full-stack traffic violation reporting and fine payment platform designed with modern DevOps practices. The application allows users to report traffic violations, check penalties, and manage fine payments through a responsive web interface.
 
-## How can I edit this code?
+The project was containerized using Docker and deployed locally on Kubernetes using Minikube. Monitoring and observability were implemented with Prometheus, while GitHub Actions was configured to automate Continuous Integration (CI) workflows.
 
-There are several ways of editing your application.
+This project demonstrates practical implementation of:
 
-**Use Lovable**
+- Containerization
+- Kubernetes orchestration
+- CI/CD automation
+- Monitoring and scaling
+- Frontend and backend deployment management
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+---
 
-Changes made via Lovable will be committed automatically to this repo.
+## Features
 
-**Use your preferred IDE**
+- Traffic violation reporting
+- Violation tracking system
+- Fine payment interface
+- Responsive React frontend
+- Backend API integration
+- Kubernetes pod scaling
+- Prometheus monitoring
+- GitHub Actions CI pipeline
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+---
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+## Tech Stack
 
-Follow these steps:
+### Frontend
+- React.js
+- Vite
+- Tailwind CSS
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+### Backend
+- Node.js
+- Express.js
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+### DevOps & Cloud-Native Tools
+- Docker
+- Kubernetes
+- Minikube
+- Prometheus
+- GitHub Actions
 
-# Step 3: Install the necessary dependencies.
-npm i
+---
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+## DevOps Implementation
+
+### Docker
+- Created Docker images for frontend and backend services
+- Added `.dockerignore` optimization
+- Built production-ready containers
+
+### Kubernetes
+- Configured deployments and services
+- Managed frontend and backend pods
+- Implemented replica scaling
+- Exposed applications using Kubernetes services
+
+### Monitoring
+- Integrated Prometheus for metrics monitoring
+- Verified backend service health using Prometheus queries
+
+### CI/CD
+- Implemented GitHub Actions workflow
+- Automated:
+  - dependency installation
+  - frontend build validation
+  - backend dependency verification
+
+---
+
+## Kubernetes Components
+
+| Component | Purpose |
+|---|---|
+| Frontend Deployment | Hosts React frontend |
+| Backend Deployment | Hosts API server |
+| Services | Internal/external communication |
+| Prometheus Deployment | Monitoring and metrics |
+| Replica Scaling | High availability testing |
+
+---
+
+## Project Structure
+
+```bash
+TrafficGuard-master/
+│
+├── .github/workflows/
+├── k8s/
+├── server/
+├── src/
+├── Dockerfile
+├── Docker-compose.yml
+├── package.json
+└── README.md
+```
+
+---
+
+## Running Locally
+
+### Install dependencies
+
+```bash
+npm install
+```
+
+### Run frontend
+
+```bash
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+### Build production frontend
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+```bash
+npm run build
+```
 
-**Use GitHub Codespaces**
+---
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## Docker Commands
 
-## What technologies are used for this project?
+### Build Docker image
 
-This project is built with:
+```bash
+docker build -t trafficguard-frontend .
+```
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+### Load image into Minikube
 
-## How can I deploy this project?
+```bash
+minikube image load trafficguard-frontend
+```
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+---
 
-## Can I connect a custom domain to my Lovable project?
+## Kubernetes Deployment
 
-Yes, you can!
+### Apply Kubernetes configuration
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+```bash
+kubectl apply -f k8s/
+```
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+### Check pods
+
+```bash
+kubectl get pods
+```
+
+### Scale frontend deployment
+
+```bash
+kubectl scale deployment frontend --replicas=4
+```
+
+---
+
+## Prometheus Monitoring
+
+### Open Prometheus
+
+```bash
+minikube service prometheus-service
+```
+
+### Health Query
+
+```promql
+up
+```
+
+---
+
+## CI/CD Pipeline
+
+GitHub Actions automatically:
+
+- installs dependencies
+- builds frontend
+- validates project integrity on every push to `main`
+
+Workflow file:
+
+```bash
+.github/workflows/ci.yml
+```
+
+---
+
+## Future Improvements
+
+- Deploy on AWS EKS / Azure AKS / Google GKE
+- Add Ingress Controller
+- Configure HTTPS with TLS
+- Implement Helm Charts
+- Add Grafana dashboards
+- Configure production-grade CI/CD pipeline
+- Add database integration
+
+---
+
+## Author
+
+Siddhartha  
+B.Tech – Cloud Computing  
+DevOps & Cloud Enthusiast
